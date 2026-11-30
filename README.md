@@ -154,6 +154,11 @@ apt install -y network-manager
 dnf install -y NetworkManager
 ```
 
+**[#]** Habilite o serviço do Network Manager:
+```bash
+systemctl enable --now NetworkManager
+```
+
 ```bash
 sudo tee /usr/local/bin/host-ip > /dev/null << 'EOF'
 #!/bin/bash

@@ -145,6 +145,8 @@ dnf install -y epel-release
 
 #### Network manager
 
+Para uniformizar a configuração de rede será utilizado o Network Manager.
+
 **[#]** Instalação do Network Manager:
 ```bash
 # Debian

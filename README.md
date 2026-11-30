@@ -142,3 +142,107 @@ dnf install -y ${URL}
 ```bash
 dnf install -y epel-release
 ```
+
+#### Network manager
+
+**[#]** Instalação do Network Manager:
+```bash
+# Debian
+apt install -y network-manager
+
+# Red Hat
+dnf install -y NetworkManager
+```
+
+```bash
+sudo tee /usr/local/bin/host-ip > /dev/null << 'EOF'
+#!/bin/bash
+
+# Show usage help
+usage() {
+  cat << USAGE
+Usage: `basename "$0"` <hostname> <ip/netmask> <interface>
+
+Parameters:
+  hostname    Host name (e.g. srv01.my.domain)
+  ip/netmask  IPv4 address in CIDR notation (e.g. 192.168.56.70/24).
+              If the netmask is omitted, /24 is used.
+  interface   Network interface name (e.g. enp0s9)
+
+Example:
+  sudo `basename "$0"` srv01.my.domain 192.168.56.70/24 enp0s9
+USAGE
+}
+
+# Check that all 3 parameters were provided
+if [ $# -ne 3 ]; then
+  usage
+  exit 1
+fi
+
+# Hostname
+HNAME="${1}"
+
+# IP address (IP/netmask)
+IP="${2}"
+
+# Interface name
+IF_NAME="${3}"
+
+# Must run as root
+if [ "${EUID}" -ne 0 ]; then
+  echo "Error: run as root (use sudo)." >&2
+  exit 1
+fi
+
+# Validate the IP format (append /24 if no netmask was given)
+if ! [[ "${IP}" =~ ^([0-9]{1,3}\.){3}[0-9]{1,3}(/[0-9]{1,2})?$ ]]; then
+  echo "Error: invalid IP: ${IP}" >&2
+  usage
+  exit 1
+fi
+[[ "${IP}" == */* ]] || IP="${IP}/24"
+
+# Check that the interface exists
+if ! nmcli device show "${IF_NAME}" > /dev/null 2>&1; then
+  echo "Error: interface ${IF_NAME} not found." >&2
+  exit 1
+fi
+
+# Get the connection name
+CONN_NAME=$(nmcli -g GENERAL.CONNECTION device show "${IF_NAME}")
+
+if [ -z "${CONN_NAME}" ]; then
+  # No profile for this interface: create one with a static IP
+  CONN_NAME="${IF_NAME}"
+  nmcli connection add type ethernet ifname "${IF_NAME}" con-name "${CONN_NAME}" \
+    ipv4.method manual \
+    ipv4.addresses "${IP}" || exit 1
+else
+  # Existing profile: switch to a static IP with the new address
+  nmcli connection modify "${CONN_NAME}" \
+    ipv4.method manual \
+    ipv4.addresses "${IP}" || exit 1
+fi
+
+# Bring the connection up again to apply the change
+nmcli connection up "${CONN_NAME}" || exit 1
+
+# Configure the hostname
+hostnamectl set-hostname "${HNAME}"
+
+# Show the result
+echo "Hostname: $(hostname)"
+ip -4 addr show "${IF_NAME}"
+EOF
+
+# Grant execution permission for the script
+sudo chmod +x /usr/local/bin/host-ip
+```
+
+Uso:
+
+```
+sudo host-ip                                   # shows the help
+sudo host-ip srv01 192.168.56.70/24 enp0s9     # applies the configuration
+```

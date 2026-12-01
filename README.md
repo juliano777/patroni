@@ -161,8 +161,11 @@ dnf install -y NetworkManager
 systemctl enable --now NetworkManager
 ```
 
+**[#]** Criar o script que muda hostname e IP da máquina:
 ```bash
-sudo tee /usr/local/bin/host-ip > /dev/null << 'EOF'
+vim /usr/local/bin/host-ip
+```
+```bash
 #!/bin/bash
 
 # Show usage help

@@ -220,7 +220,7 @@ if ! nmcli device show "${IF_NAME}" > /dev/null 2>&1; then
 fi
 
 # Get the connection name
-CONN_NAME=$(nmcli -g GENERAL.CONNECTION device show "${IF_NAME}")
+CONN_NAME=`nmcli -g GENERAL.CONNECTION device show "${IF_NAME}"`
 
 if [ -z "${CONN_NAME}" ]; then
   # No profile for this interface: create one with a static IP
@@ -242,10 +242,12 @@ nmcli connection up "${CONN_NAME}" || exit 1
 hostnamectl set-hostname "${HNAME}"
 
 # Show the result
-echo "Hostname: $(hostname)"
+echo "Hostname: `hostname -f`"
 ip -4 addr show "${IF_NAME}"
-EOF
+```
 
+**[#]** Permissão de execução para o script:
+```bash
 # Grant execution permission for the script
 sudo chmod +x /usr/local/bin/host-ip
 ```

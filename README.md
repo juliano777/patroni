@@ -249,7 +249,7 @@ ip -4 addr show "${IF_NAME}"
 **[#]** Permissão de execução para o script:
 ```bash
 # Grant execution permission for the script
-sudo chmod +x /usr/local/bin/host-ip
+chmod +x /usr/local/bin/host-ip
 ```
 
 Uso:

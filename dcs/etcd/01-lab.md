@@ -23,42 +23,22 @@ Terminology of commands:
 
 [$][all nodes] Install etcd:
 ```bash
+# Debian ====================================================================
 # Update repositories
 sudo apt update
 
 # Installation and then clean up the downloaded packages
 sudo apt install -y etcd-{client,server} && sudo apt clean
+
+# Red Hat ===================================================================
+# Installation and then clean up the downloaded packages
+sudo dnf install -y etcd-{client,server} && sudo dnf clean all
 ```
 
 [$][all nodes] Stop etcd service:
 ```bash
 sudo systemctl stop etcd
 ```
-
-[$][all nodes] Configure /etc/hosts:
-```bash
- sudo bash -c 'cat << EOF > /etc/hosts
-127.0.0.1	localhost
-127.0.1.1	myhost.patroni.mydomain	myhost
-
-# Patroni cluster ============================================================
-
-# DCS
-192.168.56.10  dcs-00.patroni.mydomain      dcs-00
-192.168.56.11  dcs-01.patroni.mydomain      dcs-01
-192.168.56.12  dcs-02.patroni.mydomain      dcs-02
-
-# Proxy
-192.168.56.20  proxy-00.patroni.mydomain    proxy-00
-192.168.56.21  proxy-01.patroni.mydomain    proxy-01
-
-# Database
-192.168.56.70  db-00.patroni.mydomain       db-00
-192.168.56.71  db-01.patroni.mydomain       db-01
-192.168.56.72  db-02.patroni.mydomain       db-02
-EOF'
-```
-
 
 [$][all nodes] A specific file for environment variables useful for etcd:
 ```bash
@@ -121,6 +101,7 @@ EOF
 
 [$][all nodes] At each login, read and apply the environment variables:
 ```bash
+# Debian
  cat << EOF >> ~/.bashrc
 
 # Read etcd environment variables file

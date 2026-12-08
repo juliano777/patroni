@@ -93,6 +93,23 @@ EOF
 
 #### Configuração de repositórios
 
+####  ???
+
+**[#]** Instalação do pacote para o repositório EPEL:
+```bash
+sudo dnf install -y 'dnf-command(config-manager)'
+sudo dnf config-manager --enable pgdg-rhel9-extras
+```
+
+#### EPEL (Red Hat)
+
+**[#]** Instalação do pacote para o repositório EPEL:
+```bash
+dnf install -y epel-release
+```
+
+
+
 ##### PGDG (Debian)
 
 **[#]** Instalar pacotes necessários para configurar o repositório PGDG:
@@ -136,12 +153,7 @@ URL+="EL-${DISTRO_VERSION}-`uname -m`/pgdg-redhat-repo-latest.noarch.rpm"
 dnf install -y ${URL}
 ```  
 
-#### EPEL (Red Hat)
 
-**[#]** Instalação do pacote para o repositório EPEL:
-```bash
-dnf install -y epel-release
-```
 
 #### Network manager
 

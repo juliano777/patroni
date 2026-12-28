@@ -149,3 +149,12 @@ Uso:
 sudo host-ip                                   # shows the help
 sudo host-ip srv01 192.168.56.70/24 enp0s9     # applies the configuration
 ```
+
+## Escolha seu caminho...
+
+Nos procedimentos anteriores, apesar de pontualmente mencionar comandos
+diferentes, conforme a família de distro Linux, agora vamos dividir os
+caminhos:
+
+- [**Debian**](debian.md)   
+- [**Red Hat**](rh.md)

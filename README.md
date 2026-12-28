@@ -67,13 +67,13 @@ PostgreSQL 18.4 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 13.3.0-6ubuntu2)
 - [**Preparativos gerais**](00_prepare/README.md)
   - [**Preparativos Debian**](00_prepare/debian.md)
   - [**Preparativos Red Hat**](00_prepare/rh.md)
-- DCS
-  - etcd
-  - Consul
-  - Zookeeper
-- DB
-  - PostgreSQL
-  - EnterpriseDB Postgres Advanced Server (EPAS)
-- Patroni
-- Proxy
-  - HAProxy
+- [**DCS**](01_dcs/README.md)
+  - [**etcd**](01_dcs/etcd.md)
+  - [**Consul**](01_dcs/consul.md)
+  - [**ZooKeeper**](01_dcs/zookeeper.md)
+- [**DB**](02_db/README.md)
+  - [**PostgreSQL**](02_db/postgresql.md)
+  - [**EnterpriseDB Postgres Advanced Server (EPAS)**](02_db/epas.md)
+- [**Patroni**](03_patroni/README.md)
+- [**Proxy**](04_proxy/README.md)
+  - [**HAProxy**](04_proxy/haproxy.md)

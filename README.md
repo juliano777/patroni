@@ -59,3 +59,21 @@ SELECT version();
 ```
 PostgreSQL 18.4 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 13.3.0-6ubuntu2) 13.3.0, 64-bit
 ```
+
+---
+
+# Conteúdo
+
+- [**Preparativos gerais**](00_prepare/README.md)
+  - [**Preparativos Debian**](00_prepare/debian.md)
+  - [**Preparativos Red Hat**](00_prepare/rh.md)
+- DCS
+  - etcd
+  - Consul
+  - Zookeeper
+- DB
+  - PostgreSQL
+  - EnterpriseDB Postgres Advanced Server (EPAS)
+- Patroni
+- Proxy
+  - HAProxy

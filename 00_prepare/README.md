@@ -1,4 +1,4 @@
-# Preparação
+# Preparativos gerais
 
 Para uma maior comodidade, é recomendável criar o ambiente em forma de
 máquinas virtuais, sendo que uma delas será o modelo para todas seguintes.  

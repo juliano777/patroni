@@ -65,8 +65,8 @@ PostgreSQL 18.4 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 13.3.0-6ubuntu2)
 # Conteúdo
 
 - [**Preparativos gerais**](00_prepare/README.md)
-  - [**Preparativos Debian**](00_prepare/debian.md)
-  - [**Preparativos Red Hat**](00_prepare/rh.md)
+  - [**Preparativos Debian**](00_prepare/debian/README.md)
+  - [**Preparativos Red Hat**](00_prepare/rh/README.md)
 - [**DCS**](01_dcs/README.md)
   - [**etcd**](01_dcs/etcd/README.md)
   - [**Consul**](01_dcs/consul/README.md)

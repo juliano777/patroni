@@ -46,7 +46,7 @@ URL+="EL-${DISTRO_VERSION}-`uname -m`/pgdg-redhat-repo-latest.noarch.rpm"
 dnf install -y ${URL}
 ```  
 
---- 
+---
 
-[![Voltar](/img/back.png) **Voltar**](README.md)  
-[![Home](/img/home.png) **Home**](https://github.com/juliano777/patroni)
+[![Voltar](/img/back.png)](../README.md  "Voltar")
+[![Home](/img/home.png)](https://github.com/juliano777/patroni  "Home")

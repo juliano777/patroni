@@ -93,3 +93,8 @@ Tanto **etcd** quanto **Consul** podem ser usados como *Distributed Configuratio
 👉 **Resumo prático**:  
 Para a maioria dos clusters **Patroni + PostgreSQL**, o **etcd é a escolha mais simples, estável e comum**.  
 O **Consul** faz mais sentido quando ele **já é parte central da infraestrutura** ou quando suas funcionalidades adicionais trazem valor real além do DCS.
+
+---
+
+[![Voltar](/img/back.png)](../README.md  "Voltar")
+[![Home](/img/home.png)](https://github.com/juliano777/patroni  "Home")

@@ -39,6 +39,6 @@ configurações, estado de cluster e metadados.
 
 ---
 
-- [![Voltar](/img/back.png) **Voltar**](README.md) 
-- [![Home](/img/home.png) **Home**](https://github.com/juliano777/patroni) 
-- [![Laboratório](/img/lab.png) **Laboratório**](lab.md)
+[![Voltar](/img/back.png)](README.md  "Voltar")
+[![Home](/img/home.png)](https://github.com/juliano777/patroni  "Home")
+[![Laboratório](/img/lab.png)](lab.md  "Laboratório")

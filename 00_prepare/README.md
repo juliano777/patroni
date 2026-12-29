@@ -157,4 +157,4 @@ diferentes, conforme a família de distro Linux, agora vamos dividir os
 caminhos:
 
 - [**Debian**](debian/README.md)   
-- [**Red Hat**](rh/README..md)
+- [**Red Hat**](rh/README.md)

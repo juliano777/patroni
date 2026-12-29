@@ -156,5 +156,5 @@ Nos procedimentos anteriores, apesar de pontualmente mencionar comandos
 diferentes, conforme a família de distro Linux, agora vamos dividir os
 caminhos:
 
-- [**Debian**](debian.md)   
-- [**Red Hat**](rh.md)
+- [**Debian**](debian/README.md)   
+- [**Red Hat**](rh/README..md)
